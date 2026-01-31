@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SECUREVAULT - Encrypted Communication</title>
+  <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+  <div class="matrix-bg"></div>
+  <div class="noise-overlay"></div>
+  <div class="stars"></div>
+
+  <div class="container">
+    <div class="glitch-wrapper">
+      <h1 class="glitch" data-text="SECUREVAULT">SECUREVAULT</h1>
+      <p class="tagline">Ephemeral Encryption Protocol • Zero-Trace Communication</p>
+    </div>
+
+    <div class="tab-navigation">
+      <button class="tab-btn active" data-tab="encrypt-section">
+        <span class="btn-label"><span class="tab-icon">⚡</span> Encrypt</span>
+      </button>
+      <button class="tab-btn" data-tab="decrypt-section">
+        <span class="btn-label"><span class="tab-icon">🔓</span> Decrypt</span>
+      </button>
+    </div>
+
+    <section id="encrypt-section" class="tab-content active">
+      <div class="panel encrypt-panel">
+        <div class="panel-header">
+          <h2>Message Encryption</h2>
+          <div class="status-indicator"><span class="status-dot"></span>Ready</div>
+        </div>
+
+        <div class="input-group">
+          <label for="message">Message</label>
+          <textarea id="message" class="input-field" placeholder="Enter your message here..." rows="5"></textarea>
+          <div class="char-count"><span id="charCount">0</span> / <span>5000</span></div>
+        </div>
+
+        <div class="input-group">
+          <label for="key">Encryption Key</label>
+          <input type="text" id="key" class="input-field" placeholder="Enter a strong encryption key" />
+          <div class="key-strength">
+            <div class="strength-bar" id="strengthBar"></div>
+            <span id="strengthText">Key strength: Weak</span>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" id="encryptBtn"><span class="btn-label">⚡ ENCRYPT MESSAGE</span></button>
+          <button class="btn btn-secondary" id="clearBtn"><span class="btn-label">Clear</span></button>
+        </div>
+
+        <div class="timer-section">
+          <h3>Self-Destruct Timer</h3>
+          <div class="timer-display">
+            <div class="timer-circle">
+              <svg viewBox="0 0 100 100">
+                <defs>
+                  <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0eff00" />
+                    <stop offset="50%" stop-color="#ffff00" />
+                    <stop offset="100%" stop-color="#ff0000" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                <circle cx="50" cy="50" r="45" class="timer-progress" id="timerProgress"></circle>
+              </svg>
+              <span id="countdown">60</span>
+            </div>
+          </div>
+          <p class="timer-text">Message will auto-destruct in <span id="countdownText">60</span> seconds</p>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-header">
+          <h2>Encrypted Output</h2>
+          <span class="copy-status" id="copyStatus"></span>
+        </div>
+        <div class="output-display">
+          <textarea id="encrypted" class="input-field output-field" readonly rows="8" placeholder="Encrypted message will appear here..."></textarea>
+        </div>
+        <div class="button-group">
+          <button class="btn btn-accent" id="copyBtn"><span class="btn-label">📋 COPY TO CLIPBOARD</span></button>
+          <button class="btn btn-secondary" id="shareBtn"><span class="btn-label">🔗 SHARE</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="decrypt-section" class="tab-content">
+      <div class="panel decrypt-panel">
+        <div class="panel-header">
+          <h2>Message Decryption</h2>
+          <div class="status-indicator"><span class="status-dot"></span>Ready</div>
+        </div>
+        <div class="input-group">
+          <label for="decryptInput">Encrypted Data</label>
+          <textarea id="decryptInput" class="input-field" placeholder="Paste the base64 encoded message here..." rows="6"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="decryptKey">Decryption Key</label>
+          <input type="text" id="decryptKey" class="input-field" placeholder="Enter the decryption key" />
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" id="decryptBtn"><span class="btn-label">🔓 DECRYPT MESSAGE</span></button>
+          <button class="btn btn-secondary" id="clearDecryptBtn"><span class="btn-label">Clear</span></button>
+        </div>
+      </div>
+      <div class="panel output-panel">
+        <div class="panel-header">
+          <h2>Decrypted Message</h2>
+        </div>
+        <div class="output-display">
+          <div id="decryptedOutput" class="decrypted-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>🛡️ End-to-End Encrypted • 🗑️ Auto-Destruct • 🚫 Zero-Trace</p>
+    </div>
+  </div>
+
+  <script src="new.js"></script>
+</body>
+</html>
